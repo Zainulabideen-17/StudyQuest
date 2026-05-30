@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StudyQuest — Level Up Your Study Game</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- AUTH SCREEN -->
+<section id="auth-screen" class="screen active">
+  <div class="auth-card">
+    <h1 class="logo">StudyQuest</h1>
+    <p class="tagline">Level up your study game</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="login">Login</button>
+      <button class="tab" data-tab="register">Register</button>
+    </div>
+    <form id="login-form" class="auth-form active">
+      <input type="text" id="login-username" placeholder="Username" required />
+      <input type="password" id="login-password" placeholder="Password" required />
+      <button type="submit" class="btn-primary">Enter the Quest</button>
+    </form>
+    <form id="register-form" class="auth-form">
+      <input type="text" id="reg-username" placeholder="Username" required />
+      <input type="email" id="reg-email" placeholder="Email" required />
+      <input type="password" id="reg-password" placeholder="Password (min 8)" required />
+      <button type="submit" class="btn-primary">Begin Adventure</button>
+    </form>
+    <p id="auth-msg" class="auth-msg"></p>
+  </div>
+</section>
+
+<!-- MAIN APP -->
+<section id="app-screen" class="screen">
+  <aside class="sidebar">
+    <h2 class="logo-sm">StudyQuest</h2>
+    <nav>
+      <button class="nav-btn active" data-view="dashboard">🏠 Dashboard</button>
+      <button class="nav-btn" data-view="timer">⏱️ Timer</button>
+      <button class="nav-btn" data-view="tasks">✅ Tasks</button>
+      <button class="nav-btn" data-view="analytics">📊 Analytics</button>
+      <button class="nav-btn" data-view="motivation">💬 Motivation</button>
+      <button class="nav-btn" data-view="sounds">🎵 Ambient</button>
+      <button class="nav-btn" data-view="profile">👤 Profile</button>
+    </nav>
+    <button id="logout-btn" class="logout">Logout</button>
+  </aside>
+
+  <main class="content">
+    <!-- DASHBOARD -->
+    <div id="view-dashboard" class="view active">
+      <h1>Welcome back, <span id="dash-user">hero</span> 👋</h1>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="stat-level">1</div><div>Level</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-xp">0</div><div>XP</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-streak">0</div><div>🔥 Streak</div></div>
+        <div class="stat-card"><div class="stat-num" id="stat-tasks">0</div><div>Tasks Done</div></div>
+      </div>
+      <div class="xp-bar-wrap">
+        <div class="xp-bar"><div id="xp-fill" class="xp-fill"></div></div>
+        <p id="xp-label" class="muted">0 / 100 XP to next level</p>
+      </div>
+      <div class="quote-box">
+        <p id="dash-quote">"Loading wisdom..."</p>
+      </div>
+      <div class="quick-actions">
+        <button class="btn-primary" data-view-jump="timer">Start a Focus Session</button>
+        <button class="btn-secondary" data-view-jump="tasks">Add a Task</button>
+      </div>
+    </div>
+
+    <!-- TIMER -->
+    <div id="view-timer" class="view">
+      <h1>⏱️ Focus Timer</h1>
+      <div class="timer-modes">
+        <button class="mode-btn active" data-mode="focus" data-min="25">Focus 25</button>
+        <button class="mode-btn" data-mode="short" data-min="5">Short Break 5</button>
+        <button class="mode-btn" data-mode="long" data-min="15">Long Break 15</button>
+      </div>
+      <div class="timer-display" id="timer-display">25:00</div>
+      <div class="timer-controls">
+        <button id="timer-start" class="btn-primary">Start</button>
+        <button id="timer-pause" class="btn-secondary">Pause</button>
+        <button id="timer-reset" class="btn-ghost">Reset</button>
+      </div>
+      <p class="muted">Complete focus sessions to earn XP (2 XP / minute)</p>
+    </div>
+
+    <!-- TASKS -->
+    <div id="view-tasks" class="view">
+      <h1>✅ Tasks</h1>
+      <form id="task-form" class="task-form">
+        <input type="text" id="task-title" placeholder="What needs to get done?" required />
+        <select id="task-priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button class="btn-primary">Add</button>
+      </form>
+      <ul id="task-list" class="task-list"></ul>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div id="view-analytics" class="view">
+      <h1>📊 Analytics</h1>
+      <div class="analytics-summary">
+        <div class="stat-card"><div class="stat-num" id="an-total">0</div><div>Total minutes</div></div>
+        <div class="stat-card"><div class="stat-num" id="an-tasks">0</div><div>Tasks done</div></div>
+      </div>
+      <h3>Last 7 days (focus minutes)</h3>
+      <canvas id="chart" width="700" height="280"></canvas>
+    </div>
+
+    <!-- MOTIVATION -->
+    <div id="view-motivation" class="view">
+      <h1>💬 Motivation</h1>
+      <div class="quote-box big" id="motivation-box">Loading...</div>
+      <div class="quick-actions">
+        <button class="btn-primary" id="get-quote">✨ Inspire Me</button>
+        <button class="btn-roast" id="get-roast">🔥 Roast Me</button>
+      </div>
+    </div>
+
+    <!-- SOUNDS -->
+    <div id="view-sounds" class="view">
+      <h1>🎵 Ambient Sounds</h1>
+      <p class="muted">Pick a soundscape for deep focus.</p>
+      <div class="sounds-grid" id="sounds-grid"></div>
+      <div class="volume-wrap">
+        <label>Volume</label>
+        <input type="range" id="volume" min="0" max="1" step="0.05" value="0.5" />
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div id="view-profile" class="view">
+      <h1>👤 Profile</h1>
+      <div class="profile-card">
+        <div class="avatar">🧙</div>
+        <h2 id="prof-name">—</h2>
+        <p class="muted" id="prof-email">—</p>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-num" id="prof-level">1</div><div>Level</div></div>
+          <div class="stat-card"><div class="stat-num" id="prof-xp">0</div><div>XP</div></div>
+          <div class="stat-card"><div class="stat-num" id="prof-streak">0</div><div>🔥</div></div>
+        </div>
+      </div>
+      <h3>🏆 Achievements</h3>
+      <div id="achievements" class="achievements-grid"></div>
+    </div>
+  </main>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/timer.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/analytics.js"></script>
+<script src="js/motivation.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
